@@ -181,7 +181,7 @@ export function CallSheetEditor({
                     />
                   </div>
 
-                  <div className="col-span-6 sm:col-span-4">
+                  <div className="col-span-6 sm:col-span-6">
                     <label
                       htmlFor={`scene-time-${scene.id}`}
                       className="mb-1 block text-[11px] font-medium text-zinc-600"
@@ -199,7 +199,7 @@ export function CallSheetEditor({
                     />
                   </div>
 
-                  <div className="col-span-2 flex items-end justify-end sm:col-span-5">
+                  <div className="col-span-2 flex items-end justify-end sm:col-span-3">
                     <button
                       type="button"
                       onClick={() => onRemoveScene(scene.id)}
@@ -270,7 +270,7 @@ export function CallSheetEditor({
                 className="rounded-lg border border-stone-200 bg-stone-50/70 p-3"
               >
                 <div className="grid grid-cols-12 gap-2.5">
-                  <div className="col-span-12 sm:col-span-5">
+                  <div className="col-span-10">
                     <label
                       htmlFor={`cast-name-${member.id}`}
                       className="mb-1 block text-[11px] font-medium text-zinc-600"
@@ -289,7 +289,18 @@ export function CallSheetEditor({
                     />
                   </div>
 
-                  <div className="col-span-6 sm:col-span-4">
+                  <div className="col-span-2 flex items-end justify-end">
+                    <button
+                      type="button"
+                      onClick={() => onRemoveCast(member.id)}
+                      aria-label={`Remove cast member ${member.name || index + 1}`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-zinc-500 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="col-span-6 sm:col-span-7">
                     <label
                       htmlFor={`cast-char-${member.id}`}
                       className="mb-1 block text-[11px] font-medium text-zinc-600"
@@ -308,12 +319,12 @@ export function CallSheetEditor({
                     />
                   </div>
 
-                  <div className="col-span-4 sm:col-span-2">
+                  <div className="col-span-6 sm:col-span-5">
                     <label
                       htmlFor={`cast-time-${member.id}`}
                       className="mb-1 block text-[11px] font-medium text-zinc-600"
                     >
-                      Call
+                      Call Time
                     </label>
                     <input
                       id={`cast-time-${member.id}`}
@@ -324,17 +335,6 @@ export function CallSheetEditor({
                       }
                       className={`${INPUT_CLASS} font-mono tabular-nums`}
                     />
-                  </div>
-
-                  <div className="col-span-2 flex items-end justify-end sm:col-span-1">
-                    <button
-                      type="button"
-                      onClick={() => onRemoveCast(member.id)}
-                      aria-label={`Remove cast member ${member.name || index + 1}`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-zinc-500 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
                   </div>
                 </div>
               </div>
