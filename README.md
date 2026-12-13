@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Slate — Tiny Film Call Sheet App
 
-## Getting Started
+A mobile-first, zero-login film production call sheet builder built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
-First, run the development server:
+## Features
+
+- **Shoot Day Header:** Edit production title, shoot date, location, and general crew call time.
+- **Scenes & Cast:** Add, edit, and remove scenes (`scene #`, `description`, `time`) and cast (`name`, `character`, `call time`).
+- **Chronological Call Sheet View:** Automatically merges general crew call, cast calls, and scenes into a single time-ordered schedule designed for quick scanning on a phone on set.
+- **Zero-Login Persistence & Sharing:**
+  - Auto-saves in `localStorage` (`crav-callsheet-v1`).
+  - **Share Link** encodes the sheet in the URL hash (`#s=...`) so anyone can open it on their phone without signing in.
+- **Print / Save PDF:** Clean `@media print` styling hides editing controls and prints a crisp call sheet.
+- **Paste List Helper (`POST /api/parse-sheet`):** Paste plain-text scene/cast notes from email or WhatsApp to populate the sheet. Uses a deterministic parser (`src/lib/parser.ts`) out of the box, and automatically upgrades to **Google Gemini (`gemini-2.5-flash`)** if `GEMINI_API_KEY` is set in `.env.local`.
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test       # Run Vitest unit tests (schedule sorting, URL hash round-trip, text parser)
+npm run lint   # Run ESLint
+npm run build  # Production Next.js build
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/types/call-sheet.ts` — Core TypeScript interfaces (`ShootDay`, `SceneItem`, `CastMember`, `CallSheetData`, `TimelineItem`)
+- `src/lib/schedule.ts` — Chronological timeline builder (`buildTimeline`), formatting, and URL hash encode/decode
+- `src/lib/parser.ts` — Plain-text call sheet parser (`parseCallSheetText`)
+- `src/lib/__tests__/` — Vitest unit tests
+- `src/app/api/parse-sheet/route.ts` — Next.js Route Handler for the paste importer
+- `src/components/CallSheetApp.tsx` — Client state shell, `localStorage` sync, mobile tab switcher, Share & Print actions
+- `src/components/CallSheetEditor.tsx` — Shoot day, scene, and cast editor forms
+- `src/components/CallSheetPreview.tsx` — Mobile-first, print-ready call sheet view
+- `src/components/PasteImportModal.tsx` — Dialog for importing plain-text lists
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import into [Vercel](https://vercel.com) (zero environment variables required; optionally set `GEMINI_API_KEY` for Gemini AI text parsing).
