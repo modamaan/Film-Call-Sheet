@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { CallSheetEditor } from "@/components/CallSheetEditor";
 import { CallSheetPreview } from "@/components/CallSheetPreview";
+import { HeroSection, type HeroAction } from "@/components/HeroSection";
 import { PasteImportModal } from "@/components/PasteImportModal";
 import type { ParsedCallSheet } from "@/lib/parser";
 import {
@@ -95,9 +96,22 @@ function CallSheetWorkspace() {
   const [initial] = useState(loadInitialSheet);
   const [data, setData] = useState<CallSheetData>(initial.data);
   const [loadedFromShare, setLoadedFromShare] = useState(initial.fromShare);
+  const [showHero, setShowHero] = useState(!initial.fromShare);
   const [mobileTab, setMobileTab] = useState<"preview" | "edit">("preview");
   const [isPasteOpen, setIsPasteOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const handleEnterFromHero = (action: HeroAction) => {
+    setShowHero(false);
+    if (action === "paste") {
+      setIsPasteOpen(true);
+    } else if (action === "preview") {
+      setMobileTab("preview");
+    } else {
+      setMobileTab("edit");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   useEffect(() => {
     try {
@@ -243,12 +257,21 @@ function CallSheetWorkspace() {
     window.history.replaceState(null, "", window.location.pathname);
   };
 
+  if (showHero) {
+    return <HeroSection onEnterSheet={handleEnterFromHero} />;
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Top Toolbar */}
       <header className="sticky top-0 z-30 border-b border-stone-300 bg-[#f7f6f2]/95 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowHero(true)}
+            title="Back to intro"
+            className="flex items-center gap-2.5 text-left transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-amber-600 rounded-lg"
+          >
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-amber-400">
               <Clapperboard className="h-4 w-4" />
             </div>
@@ -260,7 +283,7 @@ function CallSheetWorkspace() {
                 Film Call Sheet · Saved in browser
               </p>
             </div>
-          </div>
+          </button>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
